@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paving Quote Calculator</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
     <div class="container">
@@ -19,6 +20,14 @@
                 <div class="form-group">
                     <label for="customerName">Customer Name:</label>
                     <input type="text" id="customerName" placeholder="Enter customer name">
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email:</label>
+                    <input type="email" id="customerEmail" placeholder="customer@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Phone:</label>
+                    <input type="tel" id="customerPhone" placeholder="(555) 123-4567">
                 </div>
                 <div class="form-group">
                     <label for="customerAddress">Address:</label>
@@ -102,9 +111,55 @@
             </section>
 
             <section class="actions">
-                <button id="printQuote" class="btn btn-primary">Print Quote</button>
-                <button id="resetQuote" class="btn btn-secondary">Reset</button>
+                <div class="button-row">
+                    <button id="saveQuote" class="btn btn-success">Save Quote</button>
+                    <button id="loadQuote" class="btn btn-info">Load Saved</button>
+                </div>
+                <div class="button-row">
+                    <button id="exportPDF" class="btn btn-primary">Export PDF</button>
+                    <button id="printQuote" class="btn btn-primary">Print Quote</button>
+                </div>
+                <div class="button-row">
+                    <button id="emailQuote" class="btn btn-warning">Email Quote</button>
+                    <button id="smsQuote" class="btn btn-warning">SMS Quote</button>
+                </div>
+                <div class="button-row">
+                    <button id="resetQuote" class="btn btn-secondary">Reset</button>
+                </div>
             </section>
+        </div>
+
+        <!-- Saved Quotes Modal -->
+        <div id="savedQuotesModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Saved Quotes</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div id="savedQuotesList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Save Quote Modal -->
+        <div id="saveQuoteModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Save Quote</h2>
+                    <span class="close-save">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="quoteName">Quote Name:</label>
+                        <input type="text" id="quoteName" placeholder="Enter a name for this quote">
+                    </div>
+                    <div class="modal-actions">
+                        <button id="confirmSave" class="btn btn-success">Save</button>
+                        <button id="cancelSave" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <footer>
